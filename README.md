@@ -1,6 +1,6 @@
 # Cybersecurity Portfolio
 
-Blue team lab work by [Nihatcan Satıroğlu](https://github.com/HermesS55). I run a technique on my own machine, find the trace it leaves in the logs, then write a rule that catches it.
+Blue team lab work by [Nihatcan Şatıroğlu](https://github.com/HermesS55). I run a technique on my own machine, find the trace it leaves in the logs, then write a rule that catches it.
 
 **Start here:** [Investigating an encoded PowerShell command](reports/encoded-powershell.md). My filter missed the short form of the parameter, I fixed it, and the fixed version turned up an event I had forgotten about.
 
