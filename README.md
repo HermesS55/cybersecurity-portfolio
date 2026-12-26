@@ -1,51 +1,39 @@
-
 # Cybersecurity Portfolio
 
-A collection of my hands-on cybersecurity learning, penetration testing labs, technical notes, and personal security projects.
+Blue team lab work by [Nihatcan Satıroğlu](https://github.com/HermesS55). I run a technique on my own machine, find the trace it leaves in the logs, then write a rule that catches it.
 
-This repository documents my progress as I develop practical skills in web application security, network security, Linux, and penetration testing.
+**Start here:** [Investigating an encoded PowerShell command](reports/encoded-powershell.md). My filter missed the short form of the parameter, I fixed it, and the fixed version turned up an event I had forgotten about.
 
-## Repository Structure
+## Contents
 
-| Directory | Description |
+| File | What it is |
 |---|---|
-| `web-security/` | Web vulnerabilities and Burp Suite labs |
-| `network-security/` | Network scanning and traffic analysis |
-| `linux/` | Linux security and command-line practice |
-| `tools/` | Security tools and Python scripts |
-| `reports/` | Technical lab reports |
-| `notes/` | Networking, HTTP, and security concepts |
+| [reports/encoded-powershell.md](reports/encoded-powershell.md) | Investigation report: Event ID 400, Base64 decoding, verdict |
+| [detections/encoded-powershell.ps1](detections/encoded-powershell.ps1) | Log query that finds PowerShell started with an encoded command |
+| [tools/coz3.ps1](tools/coz3.ps1) | Decodes one encoded command and warns if it looks suspicious |
+| [tools/tara.ps1](tools/tara.ps1) | Decodes a list of encoded commands and prints only the suspicious ones |
 
-## Tools & Technologies
+How to run the scripts: [tools/README.md](tools/README.md)
 
-- Kali Linux
-- Burp Suite Community
-- Nmap
-- Wireshark
-- Subfinder
-- httpx
-- ffuf
-- Python
+## CTF write-ups (in Turkish, on Medium)
 
-## Learning Platforms
+- [Pickle Rick: from web enumeration to root](https://medium.com/@HermesS55/pickle-rick-web-enumerasyonundan-roota-tam-bir-s%C4%B1zma-hikayesi-a7e869798af6)
+- [Capture!: brute-forcing a CAPTCHA-protected login](https://medium.com/@HermesS55/capture-captcha-korumal%C4%B1-login-sayfas%C4%B1n%C4%B1-brute-force-ile-a%C5%9Fmak-025e1b3fdd45)
+- [Mr. Robot CTF](https://medium.com/@HermesS55/tryhackme-mr-robot-ctf-walkthrough-0978630baaec)
+- [Room 404](https://medium.com/@HermesS55/tryhackme-room-404-walkthrough-ve-%C3%B6%C4%9Frenme-notlar%C4%B1-3a4e97756581)
 
-- PortSwigger Web Security Academy
-- TryHackMe
-- Hack The Box
+## Roadmap
 
-## My Approach
+- [x] Windows logs: find and decode an encoded PowerShell command
+- [ ] Make `tara.ps1` read directly from the Windows event log
+- [ ] Sysmon: trace a malicious process chain
+- [ ] Wazuh home lab and first alert
+- [ ] Three detection rules of my own
+- [ ] Wireshark: DNS and beaconing analysis
+- [ ] Phishing email header analysis
+- [ ] Web attack logs: LFI and SQL injection
+- [ ] One incident investigated from start to finish
 
-Each practical exercise is documented with:
+## About this work
 
-1. Objective
-2. Lab environment
-3. Tools used
-4. Methodology
-5. Findings
-6. What I learned
-
-## Responsible Disclosure
-
-All security testing documented here is performed in authorized labs, personal environments, or explicitly permitted testing scopes.
-
-This repository is intended for educational and professional development purposes.
+I am learning, and these are guided exercises: I study with an AI tutor, and write and test the scripts on my own machine. Everything here was run on my own computer or in TryHackMe rooms.
