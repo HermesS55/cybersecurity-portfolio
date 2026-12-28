@@ -12,6 +12,7 @@ Blue team lab work by [Nihatcan Şatıroğlu](https://github.com/HermesS55). I r
 | [detections/encoded-powershell.ps1](detections/encoded-powershell.ps1) | Log query that finds PowerShell started with an encoded command |
 | [tools/coz3.ps1](tools/coz3.ps1) | Decodes one encoded command and warns if it looks suspicious |
 | [tools/tara.ps1](tools/tara.ps1) | Decodes a list of encoded commands and prints only the suspicious ones |
+| [honeypot/](honeypot/) | Low-interaction Python honeypot that logs login attempts, plus a log analysis script (README in Turkish) |
 
 How to run the scripts: [tools/README.md](tools/README.md)
 
