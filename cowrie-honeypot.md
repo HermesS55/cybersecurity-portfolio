@@ -43,8 +43,6 @@ The last two attempts share a session ID, so they came from the same connection.
 06:48:57  ls
 06:48:59  pwd
 06:49:29  netstat
-06:49:36  net user     (command not found)
-06:49:37  netuser      (command not found)
 06:49:39  ls
 06:49:40  cd ..
 06:49:42  ls
