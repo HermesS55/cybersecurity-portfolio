@@ -13,6 +13,7 @@ Blue team lab work by [Nihatcan Şatıroğlu](https://github.com/HermesS55). I r
 | [tools/coz3.ps1](tools/coz3.ps1) | Decodes one encoded command and warns if it looks suspicious |
 | [tools/tara.ps1](tools/tara.ps1) | Decodes a list of encoded commands and prints only the suspicious ones |
 | [honeypot/](honeypot/) | Low-interaction Python honeypot that logs login attempts, plus a log analysis script (README in Turkish) |
+| [reports/cowrie-honeypot.md](reports/cowrie-honeypot.md) | Cowrie honeypot in Docker: I attacked it, read my traces in the log and found what gives it away |
 
 How to run the scripts: [tools/README.md](tools/README.md)
 
