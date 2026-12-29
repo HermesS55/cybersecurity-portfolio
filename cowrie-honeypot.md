@@ -1,78 +1,41 @@
-# Attacking my own Cowrie honeypot
+# Cybersecurity Portfolio
 
-| | |
+Blue team lab work by [Nihatcan Şatıroğlu](https://github.com/HermesS55). I run a technique on my own machine, find the trace it leaves in the logs, then write a rule that catches it.
+
+**Start here:** [Investigating an encoded PowerShell command](reports/encoded-powershell.md). My filter missed the short form of the parameter, I fixed it, and the fixed version turned up an event I had forgotten about.
+
+## Contents
+
+| File | What it is |
 |---|---|
-| **Date** | 29 December 2026 |
-| **Honeypot** | Cowrie (Docker image `cowrie/cowrie:latest`) |
-| **Host** | My own Kali Linux machine |
-| **Exposure** | Local only (`127.0.0.1:2222`), never reachable from the internet |
-| **Attacker** | Me |
+| [reports/encoded-powershell.md](reports/encoded-powershell.md) | Investigation report: Event ID 400, Base64 decoding, verdict |
+| [detections/encoded-powershell.ps1](detections/encoded-powershell.ps1) | Log query that finds PowerShell started with an encoded command |
+| [tools/coz3.ps1](tools/coz3.ps1) | Decodes one encoded command and warns if it looks suspicious |
+| [tools/tara.ps1](tools/tara.ps1) | Decodes a list of encoded commands and prints only the suspicious ones |
+| [honeypot/](honeypot/) | Low-interaction Python honeypot that logs login attempts, plus a log analysis script (README in Turkish) |
+| [reports/cowrie-honeypot.md](reports/cowrie-honeypot.md) | Cowrie honeypot in Docker: I attacked it, read my traces in the log and found what gives it away |
 
-## Summary
+How to run the scripts: [tools/README.md](tools/README.md)
 
-My [first honeypot](../honeypot/) only recorded usernames and passwords. Cowrie goes further: it lets the attacker into a fake Linux system and records every command. I set it up, broke into it over SSH, read my own traces in the log, and found two details that reveal the system is fake.
+## CTF write-ups (in Turkish, on Medium)
 
-## Setup
+- [Pickle Rick: from web enumeration to root](https://medium.com/@HermesS55/pickle-rick-web-enumerasyonundan-roota-tam-bir-s%C4%B1zma-hikayesi-a7e869798af6)
+- [Capture!: brute-forcing a CAPTCHA-protected login](https://medium.com/@HermesS55/capture-captcha-korumal%C4%B1-login-sayfas%C4%B1n%C4%B1-brute-force-ile-a%C5%9Fmak-025e1b3fdd45)
+- [Mr. Robot CTF](https://medium.com/@HermesS55/tryhackme-mr-robot-ctf-walkthrough-0978630baaec)
+- [Room 404](https://medium.com/@HermesS55/tryhackme-room-404-walkthrough-ve-%C3%B6%C4%9Frenme-notlar%C4%B1-3a4e97756581)
 
-```bash
-docker run --name cowrie -p 127.0.0.1:2222:2222 cowrie/cowrie:latest
-ssh -p 2222 root@127.0.0.1
-```
+## Roadmap
 
-## What the log recorded
+- [x] Windows logs: find and decode an encoded PowerShell command
+- [ ] Make `tara.ps1` read directly from the Windows event log
+- [ ] Sysmon: trace a malicious process chain
+- [ ] Wazuh home lab and first alert
+- [ ] Three detection rules of my own
+- [ ] Wireshark: DNS and beaconing analysis
+- [ ] Phishing email header analysis
+- [ ] Web attack logs: LFI and SQL injection
+- [ ] One incident investigated from start to finish
 
-### Login attempts
+## About this work
 
-```bash
-docker logs cowrie 2>&1 | grep "login attempt"
-```
-
-| Time (UTC) | Session | User | Password | Result |
-|---|---|---|---|---|
-| 06:48:55 | `afc6f6b05b19` | root | (empty) | succeeded |
-| 07:00:23 | `e83d0d82563d` | root | (empty) | succeeded |
-| 07:08:49 | `9793b6c3df21` | root | `admin` | succeeded |
-| 07:15:24 | `8ffdd06d859d` | root | `root` | failed |
-| 07:15:30 | `8ffdd06d859d` | root | `123456` | failed |
-
-The last two attempts share a session ID, so they came from the same connection.
-
-### Commands in the first session
-
-```text
-06:48:57  ls
-06:48:59  pwd
-06:49:29  netstat
-06:49:39  ls
-06:49:40  cd ..
-06:49:42  ls
-06:49:44  cd root
-06:49:45  ls
-```
-
-What this says about the attacker:
-
-- **Typed by hand.** There are pauses of one to thirty seconds between commands. A script would normally run faster and more evenly.
-- **Used to Windows.** `net user` is a Windows command. On Linux, `cat /etc/passwd` lists the accounts.
-
-The source address is `172.17.0.1`, which is Docker's internal gateway, not a real attacker address.
-
-## How I could tell it was fake
-
-1. **A default user.** `/etc/passwd` contains `phil:x:1000:1000:Phil California`. This account comes with Cowrie, so anyone who knows the tool can recognise it.
-2. **Files disappear.** I created `iz.txt`, logged out and logged in again. The file was gone. On a real server it would still be there.
-
-## Limits
-
-- All activity was my own, so this shows how the honeypot works, not how real attackers behave.
-- The honeypot ran with default settings.
-
-## What I learned
-
-- A log can show how someone works, not only what they did.
-- Search for the part of a log line that stays the same (`login attempt`), not the part that changes (`root`).
-- A honeypot with default settings can give itself away.
-
-## Next step
-
-Replace the default user and system details so the honeypot is harder to recognise.
+I am learning, and these are guided exercises: I study with an AI tutor, and write and test the scripts on my own machine. Everything here was run on my own computer or in TryHackMe rooms.
