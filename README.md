@@ -1,6 +1,6 @@
 # Cybersecurity Portfolio
 
-Blue team lab work by [Nihatcan Şatıroğlu](https://github.com/HermesS55). I run a technique on my own machine, then look for the trace it leaves in the logs.
+Cybersecurity lab work by [Nihatcan Şatıroğlu](https://github.com/HermesS55), from both sides: I solve attack machines, and I run techniques on my own computer to find the traces they leave in the logs.
 
 Inside: three investigation reports, a detection rule with its own test set, and the scripts behind them. Everything runs in my own lab, on my own logs.
 
